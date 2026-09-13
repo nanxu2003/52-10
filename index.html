@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinitemind Studio Limited | 化妝品貿易</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#3d1f33',      // 玫瑰深紫
+                            deep: '#2a1422',
+                            primary: '#9d174d',
+                            rose: '#db2777',
+                            accent: '#e0b765',     // 香檳金
+                            gold: '#f0d9a8',
+                            light: '#fdf7fb'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .glass-nav {
+            background: rgba(42, 20, 34, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(224, 183, 101, 0.25);
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(42, 20, 34, 0.88), rgba(42, 20, 34, 0.72)), url('https://picsum.photos/id/312/1920/1080');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(219, 39, 119, 0.25);
+        }
+
+        .cosmetic-bg {
+            background-image: linear-gradient(rgba(42, 20, 34, 0.96), rgba(42, 20, 34, 0.93)),
+                radial-gradient(circle at 20% 30%, rgba(224, 183, 101, 0.2) 0 2px, transparent 2px),
+                radial-gradient(circle at 70% 60%, rgba(219, 39, 119, 0.2) 0 2px, transparent 2px),
+                radial-gradient(circle at 50% 20%, rgba(224, 183, 101, 0.15) 0 2px, transparent 2px);
+            background-size: 100% 100%, 60px 60px, 70px 70px, 50px 50px;
+        }
+
+        .serif-title { font-family: 'Noto Serif TC', serif; }
+    </style>
+</head>
+<body class="bg-brand-light text-slate-700 antialiased overflow-x-hidden">
+
+    <!-- 頂部公告 -->
+    <div class="bg-brand-deep text-brand-gold text-xs py-2 px-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <span><i class="fas fa-sparkles mr-2"></i>春季新品目錄上線，全球 40+ 品牌任您挑選。</span>
+            <span class="hidden md:block">品牌代理查詢：78226584</span>
+        </div>
+    </div>
+
+    <!-- 導航 -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-5">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 bg-gradient-to-br from-brand-primary to-brand-accent rounded-xl flex items-center justify-center text-white text-xl shadow-lg shadow-rose-500/40">
+                    <i class="fas fa-wand-magic-sparkles"></i>
+                </div>
+                <div class="text-white">
+                    <h1 class="font-bold text-lg leading-tight font-display">Infinitemind Studio</h1>
+                    <p class="text-[10px] tracking-[0.3em] text-brand-gold uppercase">Beauty &amp; Cosmetics</p>
+                </div>
+            </div>
+
+            <div class="hidden md:flex space-x-8 text-white text-sm font-medium">
+                <a href="#home" class="hover:text-brand-gold transition">首頁</a>
+                <a href="#about" class="hover:text-brand-gold transition">關於我們</a>
+                <a href="#brands" class="hover:text-brand-gold transition">代理品牌</a>
+                <a href="#services" class="hover:text-brand-gold transition">分銷服務</a>
+                <a href="#contact" class="hover:text-brand-gold transition">聯絡我們</a>
+            </div>
+
+            <a href="#contact" class="hidden md:inline-block px-6 py-2.5 bg-gradient-to-r from-brand-primary to-brand-accent text-white font-bold rounded-full hover:opacity-90 transition duration-300 text-sm shadow-lg shadow-rose-500/30">
+                成為合作夥伴
+            </a>
+
+            <button class="md:hidden text-white text-2xl"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header id="home" class="hero-bg min-h-screen flex items-center relative overflow-hidden">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center mt-16">
+            <div class="text-white">
+                <span class="inline-block py-1 px-4 bg-brand-gold/15 border border-brand-gold/50 rounded-full text-brand-gold text-sm mb-6 tracking-widest reveal">BEAUTY WITHOUT BORDERS</span>
+                <h2 class="text-4xl md:text-6xl font-black mb-6 leading-tight font-display reveal" style="transition-delay: 100ms;">
+                    匯聚全球之美，<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-brand-gold">綻放品牌光芒</span>
+                </h2>
+                <p class="text-lg text-gray-200 mb-10 leading-relaxed reveal" style="transition-delay: 200ms;">
+                    Infinitemind Studio Limited 是香港專業化妝品及個人護理產品貿易公司，代理來自法國、日本、韓國及澳洲的護膚、彩妝與香水品牌，為亞太地區零售通路提供全方位分銷服務。
+                </p>
+                <div class="flex flex-col md:flex-row gap-4 reveal" style="transition-delay: 300ms;">
+                    <a href="#brands" class="px-8 py-4 bg-gradient-to-r from-brand-primary to-brand-accent text-white font-bold rounded-lg hover:opacity-90 transition shadow-lg shadow-rose-500/30">
+                        探索代理品牌 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="#contact" class="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-lg font-bold hover:bg-white/20 transition">
+                        洽談合作
+                    </a>
+                </div>
+            </div>
+            <div class="hidden md:block reveal" style="transition-delay: 200ms;">
+                <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-8 shadow-2xl">
+                    <div class="flex items-center justify-between mb-6">
+                        <h4 class="font-bold text-white"><i class="fas fa-crown text-brand-gold mr-2"></i>精選奢華系列</h4>
+                        <span class="text-xs text-brand-gold px-3 py-1 bg-brand-gold/10 rounded-full">COLLECTION</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-4 bg-white/5 rounded-xl p-4">
+                            <i class="fas fa-droplet text-xl text-rose-300"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-bold text-white">法國抗老精華</p>
+                                <p class="text-xs text-gray-200">胜肽配方 · 專櫃級品質</p>
+                            </div>
+                            <span class="text-xs text-brand-gold">法國直供</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white/5 rounded-xl p-4">
+                            <i class="fas fa-palette text-xl text-rose-300"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-bold text-white">日系天然彩妝</p>
+                                <p class="text-xs text-gray-200">礦物成分 · 敏感肌適用</p>
+                            </div>
+                            <span class="text-xs text-brand-gold">日本獨家</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white/5 rounded-xl p-4">
+                            <i class="fas fa-gem text-xl text-rose-300"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-bold text-white">韓系護膚套裝</p>
+                                <p class="text-xs text-gray-200">發酵護膚 · 明星同款</p>
+                            </div>
+                            <span class="text-xs text-brand-gold">韓國直供</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-200 mt-5"><i class="fas fa-leaf text-brand-gold mr-1"></i>全部產品符合歐盟及香港化妝品安全規範</p>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white/50">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </header>
+
+    <!-- 數據統計 -->
+    <section class="py-10 bg-white relative -mt-10 z-20 shadow-xl rounded-t-3xl mx-4 md:mx-10">
+        <div class="container mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div class="reveal">
+                <div class="font-display text-4xl font-bold text-brand-primary mb-2 counter" data-target="45">0</div>
+                <div class="text-gray-500 text-sm">+ 國際品牌代理</div>
+            </div>
+            <div class="reveal" style="transition-delay: 100ms;">
+                <div class="font-display text-4xl font-bold text-brand-accent mb-2 counter" data-target="3000">0</div>
+                <div class="text-gray-500 text-sm">+ SKU 產品管理</div>
+            </div>
+            <div class="reveal" style="transition-delay: 200ms;">
+                <div class="font-display text-4xl font-bold text-brand-primary mb-2 counter" data-target="800">0</div>
+                <div class="text-gray-500 text-sm">+ 零售合作網點</div>
+            </div>
+            <div class="reveal" style="transition-delay: 300ms;">
+                <div class="font-display text-4xl font-bold text-brand-accent mb-2 counter" data-target="12">0</div>
+                <div class="text-gray-500 text-sm">個亞太市場覆蓋</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 關於我們 -->
+    <section id="about" class="py-20 bg-brand-light">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 relative reveal">
+                    <img src="https://picsum.photos/id/263/800/600" alt="化妝品陳列" class="rounded-2xl shadow-2xl z-10 relative">
+                    <div class="absolute -bottom-8 -right-8 bg-gradient-to-br from-brand-primary to-brand-accent text-white px-8 py-6 rounded-2xl shadow-xl">
+                        <p class="font-display font-bold text-3xl">18</p>
+                        <p class="text-sm text-brand-gold">年美妝貿易經驗</p>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 reveal">
+                    <h3 class="text-brand-accent font-bold tracking-[0.3em] uppercase mb-3">關於Infinitemind Studio Limited</h3>
+                    <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-6 leading-snug serif-title">以美之名，<br>連通品牌與市場</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Infinitemind Studio Limited 於 2008 年成立，總部位於 Rm 7 G/F BLK A MEI SUN LAU 442 DES VOEUX RD W 香港銅鑼灣，專注高端化妝品與護理產品的進口分銷。
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        我們提供從品牌引入、市場推廣到通路分銷的一站式服務，與港澳大型百貨、藥妝連鎖及電商平台建立深度合作，並為品牌方提供數據化營銷支持，讓好產品更快觸達消費者。
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center"><i class="fas fa-certificate text-brand-accent mr-2"></i> 衞生署化妝品註冊</div>
+                        <div class="flex items-center"><i class="fas fa-certificate text-brand-accent mr-2"></i> ISO 22716 認證</div>
+                        <div class="flex items-center"><i class="fas fa-certificate text-brand-accent mr-2"></i> 原廠授權分銷</div>
+                        <div class="flex items-center"><i class="fas fa-certificate text-brand-accent mr-2"></i> 全程溫控倉儲</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 代理品牌 -->
+    <section id="brands" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-accent font-bold tracking-[0.3em]">BRAND PORTFOLIO</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mt-3 mb-4 serif-title">品牌組合</h2>
+                <p class="text-gray-500 max-w-xl mx-auto">覆蓋護膚、彩妝、香水與個人護理四大品類。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card-hover p-8 bg-brand-light rounded-2xl border border-gray-100 transition-all duration-300 reveal">
+                    <div class="w-14 h-14 bg-rose-100 text-brand-primary rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">奢華護膚</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-4">
+                        法國及瑞士高端護膚品牌，主打抗衰老與高效修護，專櫃通路。
+                    </p>
+                    <a href="#contact" class="text-brand-primary text-sm font-semibold hover:underline">了解更多 &rarr;</a>
+                </div>
+
+                <div class="card-hover p-8 bg-brand-light rounded-2xl border border-gray-100 transition-all duration-300 reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-rose-100 text-brand-primary rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">專業彩妝</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-4">
+                        日本與韓國彩妝品牌，含底妝、唇妝及眼妝全系列產品。
+                    </p>
+                    <a href="#contact" class="text-brand-primary text-sm font-semibold hover:underline">了解更多 &rarr;</a>
+                </div>
+
+                <div class="card-hover p-8 bg-brand-light rounded-2xl border border-gray-100 transition-all duration-300 reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-rose-100 text-brand-primary rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-bottle-water"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">香水香氛</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-4">
+                        歐洲沙龍香水與商業香水品牌，附試香與禮盒服務。
+                    </p>
+                    <a href="#contact" class="text-brand-primary text-sm font-semibold hover:underline">了解更多 &rarr;</a>
+                </div>
+
+                <div class="card-hover p-8 bg-brand-light rounded-2xl border border-gray-100 transition-all duration-300 reveal">
+                    <div class="w-14 h-14 bg-rose-100 text-brand-primary rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">天然有機</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-4">
+                        澳洲及紐西蘭有機認證護膚，敏感肌與孕婦專用系列。
+                    </p>
+                    <a href="#contact" class="text-brand-primary text-sm font-semibold hover:underline">了解更多 &rarr;</a>
+                </div>
+
+                <div class="card-hover p-8 bg-brand-light rounded-2xl border border-gray-100 transition-all duration-300 reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-rose-100 text-brand-primary rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-hand-sparkles"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">個人護理</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-4">
+                        洗護髮、沐浴及身體護理系列，覆蓋大眾與中高端市場。
+                    </p>
+                    <a href="#contact" class="text-brand-primary text-sm font-semibold hover:underline">了解更多 &rarr;</a>
+                </div>
+
+                <div class="card-hover p-8 bg-brand-dark rounded-2xl transition-all duration-300 reveal text-white" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-gold/20 text-brand-gold rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">品牌孵化服務</h3>
+                    <p class="text-gray-200 text-sm leading-relaxed mb-4">
+                        為海外新銳品牌提供香港市場准入、註冊備案與營銷落地全流程服務。
+                    </p>
+                    <a href="#contact" class="text-brand-gold text-sm font-semibold hover:underline">洽談品牌合作 &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 分銷服務 -->
+    <section id="services" class="py-20 cosmetic-bg text-white relative">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-gold font-bold tracking-[0.3em]">DISTRIBUTION SERVICES</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-3 mb-4 serif-title">一站式分銷服務</h2>
+                <p class="text-gray-300 max-w-xl mx-auto">從品牌引入到終端銷售，全程賦能合作夥伴。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="p-8 bg-white/5 border border-white/10 rounded-2xl text-center reveal">
+                    <div class="w-16 h-16 bg-rose-400/15 text-rose-300 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-3">品牌引入</h4>
+                    <p class="text-gray-200 text-sm">市場調研、獨家代理權談判與註冊備案</p>
+                </div>
+                <div class="p-8 bg-white/5 border border-white/10 rounded-2xl text-center reveal" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 bg-rose-400/15 text-rose-300 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-3">營銷推廣</h4>
+                    <p class="text-gray-200 text-sm">KOL 種草、社交媒體及線下體驗活動</p>
+                </div>
+                <div class="p-8 bg-white/5 border border-white/10 rounded-2xl text-center reveal" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 bg-rose-400/15 text-rose-300 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-3">通路分銷</h4>
+                    <p class="text-gray-200 text-sm">百貨專櫃、藥妝連鎖及跨境電商佈局</p>
+                </div>
+                <div class="p-8 bg-white/5 border border-white/10 rounded-2xl text-center reveal" style="transition-delay: 300ms;">
+                    <div class="w-16 h-16 bg-rose-400/15 text-rose-300 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-3">物流倉配</h4>
+                    <p class="text-gray-200 text-sm">恒溫倉儲與全港 24 小時配送網絡</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 流程 -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl font-bold text-brand-dark serif-title">品牌合作流程</h2>
+                <p class="text-gray-500 mt-2">四個階段，讓品牌快速登陸香港市場</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                <div class="hidden md:block absolute top-12 left-[10%] right-[10%] h-0.5 bg-rose-200"></div>
+
+                <div class="text-center reveal">
+                    <div class="w-24 h-24 bg-brand-light mx-auto rounded-full flex items-center justify-center border-4 border-brand-primary shadow-lg mb-6">
+                        <i class="fas fa-handshake text-3xl text-brand-primary"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">1. 意向洽談</h4>
+                    <p class="text-gray-500 text-sm px-4">品牌資料與市場規劃對接。</p>
+                </div>
+
+                <div class="text-center reveal" style="transition-delay: 100ms;">
+                    <div class="w-24 h-24 bg-brand-light mx-auto rounded-full flex items-center justify-center border-4 border-brand-primary shadow-lg mb-6">
+                        <i class="fas fa-clipboard-check text-3xl text-brand-primary"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">2. 合規評估</h4>
+                    <p class="text-gray-500 text-sm px-4">成分審查與註冊備案。</p>
+                </div>
+
+                <div class="text-center reveal" style="transition-delay: 200ms;">
+                    <div class="w-24 h-24 bg-brand-light mx-auto rounded-full flex items-center justify-center border-4 border-brand-primary shadow-lg mb-6">
+                        <i class="fas fa-rocket text-3xl text-brand-primary"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">3. 上市推廣</h4>
+                    <p class="text-gray-500 text-sm px-4">發佈會與營銷活動啟動。</p>
+                </div>
+
+                <div class="text-center reveal" style="transition-delay: 300ms;">
+                    <div class="w-24 h-24 bg-brand-deep mx-auto rounded-full flex items-center justify-center border-4 border-brand-accent shadow-lg mb-6">
+                        <i class="fas fa-chart-bar text-3xl text-brand-accent"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">4. 增長共贏</h4>
+                    <p class="text-gray-500 text-sm px-4">數據復盤與通路拓展。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 美妝顧問 -->
+    <section class="py-20 bg-brand-light">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-accent font-bold tracking-[0.3em]">TESTIMONIALS</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mt-3 mb-4 serif-title">品牌夥伴心聲</h2>
+                <p class="text-gray-500 max-w-xl mx-auto">來自全球品牌方及零售合作夥伴的真實評價。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-8 bg-white rounded-2xl shadow-lg border border-gray-100 reveal">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-rose-100 text-brand-primary rounded-full flex items-center justify-center text-xl font-bold mr-4">M</div>
+                        <div><p class="font-bold text-gray-800">Marie Dupont</p><p class="text-xs text-gray-500">法國護膚品牌創辦人</p></div>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed italic">「Infinitemind Studio Limited 幫我們成功打開亞太市場，從註冊到上架僅用 3 個月，分銷網絡覆蓋率超出預期。」</p>
+                    <div class="mt-4 text-amber-400 text-sm">★★★★★</div>
+                </div>
+                <div class="p-8 bg-white rounded-2xl shadow-lg border border-gray-100 reveal" style="transition-delay: 100ms;">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-rose-100 text-brand-primary rounded-full flex items-center justify-center text-xl font-bold mr-4">田</div>
+                        <div><p class="font-bold text-gray-800">田中美咲</p><p class="text-xs text-gray-500">東京彩妝品牌 · 亞太區經理</p></div>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed italic">「中文標籤設計非常專業，完美保留了我們品牌的日系風格，銷量季增 200%。」</p>
+                    <div class="mt-4 text-amber-400 text-sm">★★★★★</div>
+                </div>
+                <div class="p-8 bg-white rounded-2xl shadow-lg border border-gray-100 reveal" style="transition-delay: 200ms;">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-rose-100 text-brand-primary rounded-full flex items-center justify-center text-xl font-bold mr-4">林</div>
+                        <div><p class="font-bold text-gray-800">林經理</p><p class="text-xs text-gray-500">莎莎國際 · 採購部</p></div>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed italic">「供貨穩定、品質可靠，冷鏈物流讓我們對護膚品活性成分的信心大增，合作 6 年從未失望。」</p>
+                    <div class="mt-4 text-amber-400 text-sm">★★★★★</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 品牌代理計畫 -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-accent font-bold tracking-[0.3em]">BRAND PARTNERSHIP</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mt-3 mb-4 serif-title">品牌代理合作計畫</h2>
+                <p class="text-gray-500 max-w-xl mx-auto">為全球美妝品牌提供一站式亞太區分銷方案。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="text-center p-6 rounded-2xl border border-rose-100 bg-rose-50/50 reveal">
+                    <div class="w-14 h-14 bg-rose-100 text-brand-primary rounded-xl flex items-center justify-center text-2xl mx-auto mb-4"><i class="fas fa-file-contract"></i></div>
+                    <h4 class="font-bold text-gray-800 mb-2">獨家代理</h4>
+                    <p class="text-gray-500 text-sm">區域獨家分銷權，保護品牌利益</p>
+                </div>
+                <div class="text-center p-6 rounded-2xl border border-rose-100 bg-rose-50/50 reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-rose-100 text-brand-primary rounded-xl flex items-center justify-center text-2xl mx-auto mb-4"><i class="fas fa-bullhorn"></i></div>
+                    <h4 class="font-bold text-gray-800 mb-2">營銷推廣</h4>
+                    <p class="text-gray-500 text-sm">社交媒體 KOL 推廣及美妝展參展</p>
+                </div>
+                <div class="text-center p-6 rounded-2xl border border-rose-100 bg-rose-50/50 reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-rose-100 text-brand-primary rounded-xl flex items-center justify-center text-2xl mx-auto mb-4"><i class="fas fa-warehouse"></i></div>
+                    <h4 class="font-bold text-gray-800 mb-2">恆溫倉儲</h4>
+                    <p class="text-gray-500 text-sm">24°C 恆溫冷倉，確保產品品質</p>
+                </div>
+                <div class="text-center p-6 rounded-2xl border border-rose-100 bg-rose-50/50 reveal" style="transition-delay: 300ms;">
+                    <div class="w-14 h-14 bg-rose-100 text-brand-primary rounded-xl flex items-center justify-center text-2xl mx-auto mb-4"><i class="fas fa-chart-line"></i></div>
+                    <h4 class="font-bold text-gray-800 mb-2">數據反饋</h4>
+                    <p class="text-gray-500 text-sm">月度銷售報告及市場趨勢分析</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 bg-gradient-to-r from-brand-deep to-brand-dark relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 30% 40%, #e0b765 2px, transparent 2px); background-size: 30px 30px;"></div>
+        <div class="container mx-auto px-6 text-center relative z-10 text-white">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6 serif-title">讓您的品牌，閃耀香江</h2>
+            <p class="text-xl text-gray-100 mb-10">無論是尋找代理品牌還是拓展香港市場，我們都能助您一臂之力。</p>
+            <a href="#contact" class="inline-block px-10 py-4 bg-gradient-to-r from-brand-primary to-brand-accent text-white font-bold rounded-full shadow-xl hover:opacity-90 transform hover:scale-105 transition duration-300">
+                免費品牌諮詢
+            </a>
+        </div>
+    </section>
+
+    <!-- 頁腳 -->
+    <footer id="contact" class="bg-brand-deep text-gray-200 pt-20 pb-10">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <h3 class="font-bold text-white text-2xl mb-6 font-display">Infinitemind Studio Limited</h3>
+                    <p class="mb-6 text-sm leading-relaxed">
+                        Infinitemind Studio Limited，以專業與品味，將全球美妝帶到您身邊。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-accent hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-accent hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-accent hover:text-white transition"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">快速連結</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#home" class="hover:text-brand-gold transition">首頁</a></li>
+                        <li><a href="#about" class="hover:text-brand-gold transition">關於我們</a></li>
+                        <li><a href="#brands" class="hover:text-brand-gold transition">代理品牌</a></li>
+                        <li><a href="#services" class="hover:text-brand-gold transition">分銷服務</a></li>
+                        <li><a href="#" class="hover:text-brand-gold transition">經銷商專區</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">聯絡方式</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-brand-gold"></i>
+                            <span>Rm 7 G/F BLK A MEI SUN LAU 442 DES VOEUX RD W</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-brand-gold"></i>
+                            <a href="mailto:contact@infinitemindstudio.com" class="hover:text-white transition">contact@infinitemindstudio.com</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3 text-brand-gold"></i>
+                            <a href="tel:78226584" class="hover:text-white transition text-lg font-bold">78226584</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-globe mr-3 text-brand-gold"></i>
+                            <span>infinitemindstudio.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">合作查詢</h4>
+                    <form onsubmit="event.preventDefault(); alert('感謝您的查詢，品牌經理會於1個工作天內與您聯絡！');" class="space-y-3">
+                        <input type="text" placeholder="您的稱呼" class="w-full bg-white/5 border border-white/10 rounded py-3 px-4 text-white focus:ring-2 focus:ring-brand-gold outline-none text-sm">
+                        <input type="text" placeholder="公司名稱" class="w-full bg-white/5 border border-white/10 rounded py-3 px-4 text-white focus:ring-2 focus:ring-brand-gold outline-none text-sm">
+                        <textarea placeholder="想合作的品牌或業務" rows="3" class="w-full bg-white/5 border border-white/10 rounded py-3 px-4 text-white focus:ring-2 focus:ring-brand-gold outline-none text-sm"></textarea>
+                        <button type="submit" class="w-full bg-gradient-to-r from-brand-primary to-brand-accent text-white font-bold py-3 rounded hover:opacity-90 transition">提交查詢</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
+                <p>&copy; 2026 Infinitemind Studio Limited 版權所有</p>
+                <div class="mt-4 md:mt-0 space-x-6">
+                    <a href="#" class="hover:text-brand-gold">私隱政策</a>
+                    <a href="#" class="hover:text-brand-gold">產品安全</a>
+                    <a href="#" class="hover:text-brand-gold">條款及細則</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#home" id="backToTop" class="fixed bottom-8 right-8 bg-gradient-to-r from-brand-primary to-brand-accent text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transform translate-y-20 transition-all duration-300 z-40 hover:opacity-90">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-nav', 'py-2');
+                navbar.classList.remove('py-5');
+                backToTop.classList.remove('translate-y-20');
+            } else {
+                navbar.classList.remove('glass-nav', 'py-2');
+                navbar.classList.add('py-5');
+                backToTop.classList.add('translate-y-20');
+            }
+        });
+
+        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    if (entry.target.querySelector('.counter') && !entry.target.dataset.counted) {
+                        startCounters(entry.target);
+                        entry.target.dataset.counted = true;
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        function startCounters(section) {
+            const counters = section.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                const updateCounter = () => {
+                    current += step;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCounter();
+            });
+        }
+
+        document.querySelector('.fa-bars')?.parentElement?.addEventListener('click', () => {
+            alert('移動端菜單點擊 (此處可擴展側邊欄邏輯)');
+        });
+    </script>
+</body>
+</html>
